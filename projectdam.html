@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HydroSmart AI — Dam Power Estimation | Youssef Grich</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="back-link" href="index.html">← Back to Home</a>
+
+<h2>HydroSmart AI — Energy Monitoring System for Dam Power Estimation</h2>
+<p class="meta"><strong>Course:</strong> CS321 | <strong>Year:</strong> 2025 | <strong>Team:</strong> Mohamed Aziz Cheikh, Oussama Manai, Youssef Grich, Mohamed Rayen Krima</p>
+
+<div class="card">
+  <h3>Project Overview</h3>
+  <p><strong>HydroSmart AI</strong> is an intelligent monitoring and decision-support system for hydropower installations. It continuously analyzes real-time sensor data (flow rate, head height, voltage, current, and gate opening) to estimate energy efficiency, detect anomalies, and provide actionable engineering recommendations under variable water conditions and seasonal scarcity.</p>
+</div>
+
+<div class="card">
+  <h3>n8n Workflow &amp; System Architecture</h3>
+  <p>The system follows an edge-to-LLM pipeline:</p>
+  <ul>
+    <li><strong>Physical Sensors → Raspberry Pi (Edge):</strong> Real-time hydropower measurements are collected at the edge and formatted into JSON data.</li>
+    <li><strong>n8n Automation &amp; Data Processing:</strong> Workflows handle real-time data ingestion, preprocessing, and automated routing between the sensor layer and the AI model.</li>
+    <li><strong>Local LLM via Ollama:</strong> Hydropower sensor JSON is passed to a locally deployed LLM with a structured system prompt to:
+      <ul>
+        <li>estimate system efficiency as a percentage,</li>
+        <li>predict performance losses or failures,</li>
+        <li>optimize operations and gate opening.</li>
+      </ul>
+    </li>
+    <li><strong>User Interface (Display):</strong> Structured JSON outputs (<code>efficiency_estimation</code> and <code>recommendations</code>) are displayed to the operator in real time.</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h3>LLM Benchmarking &amp; Technical Results</h3>
+  <p>Three local models were benchmarked under identical system prompts and test cases (low-head/high-gate vs. near-optimal operation):</p>
+  <ul>
+    <li><strong>LLaMA 3.1 (8B):</strong> Strong numerical reasoning, stable valid JSON output, and solid engineering explanations. Response time: ~77.5 s (low efficiency) and ~41.0 s (near-optimal). Selected as the recommended baseline.</li>
+    <li><strong>Mistral (7B):</strong> Fast and lightweight, but returned a placeholder function call instead of a direct numeric estimation in the first test case.</li>
+    <li><strong>Gemma (7B):</strong> Strong instruction following, but occasionally less precise on physics-based efficiency calculations.</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h3>Engineering Reflection</h3>
+  <p>This project demonstrated how combining edge sensing (Raspberry Pi), workflow automation (n8n), and locally deployed LLMs (Ollama) can turn raw hydropower measurements into real-time operational intelligence without relying on cloud connectivity. It highlighted the importance of prompt engineering and strict JSON schema enforcement for reliable engineering decision support.</p>
+</div>
+
+<div class="card">
+  <h3>Project Presentation</h3>
+  <p><a href="HydroSmart_AI_Presentation.pdf" target="_blank">📄 Download HydroSmart AI Presentation (PDF)</a></p>
+</div>
+</body>
+</html>
