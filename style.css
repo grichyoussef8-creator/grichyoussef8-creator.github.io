@@ -55,3 +55,10 @@ footer {
   color: #777;
   font-size: 0.9rem;
 }
+/* Force everything left-aligned except header/footer */
+body, .card, .card * {
+  text-align: left !important;
+}
+header, footer {
+  text-align: left !important;
+}
