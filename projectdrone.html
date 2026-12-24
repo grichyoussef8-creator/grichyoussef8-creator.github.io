@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mini Autonomous Solar Panel Inspection Drone | Youssef Grich</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .card img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 6px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+  }
+  .caption {
+    font-size: 0.88rem;
+    color: #555;
+    font-style: italic;
+    margin-bottom: 16px;
+  }
+</style>
+</head>
+<body>
+<a class="back-link" href="index.html">← Back to Home</a>
+
+<h2>Mini Autonomous Solar Panel Inspection Drone</h2>
+<p class="meta"><strong>Year:</strong> 2025 – 2026 | <strong>Program:</strong> MedTech Renewable Energy (Junior Renewable Energy Students)<br>
+<strong>Team:</strong> Oussama Manai, Youssef Grich, Mohamed Rayen Krima</p>
+
+<div class="card">
+  <h3>Project Poster &amp; Overview</h3>
+  <img src="drone_project_poster.png" alt="Mini Autonomous Solar Panel Inspection Drone Poster">
+  <p class="caption">DRONERGY — Mini Autonomous Solar Panel Inspection Drone with Real-Time Wind Estimation &amp; CV-Based Fault Detection (MedTech University, Tunis, 2025–2026).</p>
+  <p>A mini autonomous drone developed to perform real-time solar panel fault detection using YOLOv8 computer vision and estimate wind velocity/direction using an IMU-based aerodynamic model, with live data visualized on a web dashboard.</p>
+</div>
+
+<div class="card">
+  <h3>Problem &amp; Solution</h3>
+  <ul>
+    <li><strong>Problem:</strong> Solar panel farms require frequent inspections to detect faults such as dust, cracks, and electrical damage; manual inspection is time-consuming, costly, and hazardous.</li>
+    <li><strong>Solution:</strong> An autonomous mini drone performing real-time PV fault detection via YOLOv8 and wind estimation via an IMU-based aerodynamic model, connected to a live Flask web dashboard.</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h3>My Role &amp; Technical Contributions</h3>
+  <ul>
+    <li><strong>Computer Vision &amp; AI Developer:</strong> Integrated and optimized YOLOv8 for 7-class PV fault detection (2.6 FPS on CPU).</li>
+    <li><strong>Dashboard Backend Developer:</strong> Built the Python + Flask backend for live telemetry and detection results.</li>
+    <li><strong>System Integration:</strong> Connected ESP32-CAM video feed, ESP32-WROOM-32 flight controller, and MPU6050 IMU sensor data.</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h3>Technology Stack</h3>
+  <ul>
+    <li><strong>Hardware:</strong> ESP32-WROOM-32 (Flight Controller), ESP32-CAM (Vision Module), MPU6050 IMU (Attitude &amp; Wind Estimation), I2C Sensors (IMU, Compass, Voltage), LiPo Battery Power System.</li>
+    <li><strong>Software:</strong> YOLOv8 (7-class fault detection), Python + Flask (Dashboard &amp; Backend), Web Dashboard (Real-time monitoring: roll, pitch, wind, battery, alerts &amp; 60s history).</li>
+    <li><strong>Performance:</strong> 2.6 FPS real-time inference (CPU), 60s wind trend visualization, WiFi real-time data transmission.</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h3>Engineering Reflection</h3>
+  <p>This project allowed me to apply and integrate embedded systems, control theory, computer vision, and web development into a real-world renewable energy solution. We faced and overcame challenges in sensor fusion, wind estimation, and AI inference optimization, strengthening both technical problem-solving and teamwork.</p>
+</div>
+</body>
+</html>
