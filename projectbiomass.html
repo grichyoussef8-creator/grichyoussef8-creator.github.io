@@ -38,9 +38,9 @@
 <div class="card">
   <h3>Biochemical Model &amp; Machine Learning Pipeline</h3>
   <ul>
-    <li><strong>Anaerobic Digestion Kinetics:</strong> Simulated first-order organic degradation via ODEs (SciPy <code>odeint</code>): carbohydrates (0.35/day), lipids (0.25/day), and proteins (0.18/day), using methane potential coefficients \(B_0\) between 0.42 and 1.01 m³/kg.</li>
+    <li><strong>Anaerobic Digestion Kinetics:</strong> Simulated first-order organic degradation via ODEs (SciPy <code>odeint</code>): carbohydrates (0.35/day), lipids (0.25/day), and proteins (0.18/day), using methane potential coefficients B₀ between 0.42 and 1.01 m³/kg.</li>
     <li><strong>Synthetic Dataset:</strong> Generated 300 samples across varied waste ratios, microbial additives (yeast / cow dung binary flags), pH (6.5–7.5), and temperature (35–39 °C) with controlled noise (±0.008 m³/kg).</li>
-    <li><strong>ML Model:</strong> Trained a regularized <code>RandomForestRegressor</code> (50 trees, max depth 3, min_samples_leaf 4) to predict methane yield directly from waste percentages, achieving <strong>\(R^2 = 0.85\)</strong> while avoiding expensive ODE recomputation in real time.</li>
+    <li><strong>ML Model:</strong> Trained a regularized <code>RandomForestRegressor</code> (50 trees, max depth 3, min_samples_leaf 4) to predict methane yield directly from waste percentages, achieving <strong>R² = 0.85</strong> while avoiding expensive ODE recomputation in real time.</li>
     <li><strong>Web Interface:</strong> Built an input/prediction interface using Deepsite and Cline to display predicted methane output for user-entered waste compositions.</li>
   </ul>
 </div>
