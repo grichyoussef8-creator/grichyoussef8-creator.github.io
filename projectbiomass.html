@@ -3,58 +3,76 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Biomass Energy System | Youssef Grich</title>
+<title>Waste2Watt — Smart Biomass Energy System | Youssef Grich</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="back-link" href="index.html">← Back to Home</a>
 
-<h2>Biomass Energy System</h2>
-<p class="meta"><strong>Year:</strong> 2024 – 2025 | <strong>Program:</strong> MedTech Renewable Energy</p>
+<h2>Waste2Watt — Smart Biomass Energy System</h2>
+<p class="meta"><strong>Year:</strong> 2024 – 2025 | <strong>Program:</strong> MedTech Renewable Energy (Sophomore ISS Project)<br>
+<strong>Team:</strong> Hiba Gharib, Mohamed Aziz Cheikh, Amina Emna Abdmouleh, Youssef Grich | <strong>Advisor:</strong> Prof. Seifeddine Mannai</p>
 
 <div class="card">
   <h3>Project Overview</h3>
-  <p>Designed an organic-waste biomass energy system to extract methane for energy production. Applied machine learning techniques to model and optimize gas production, and developed a hardware system to control valves and process flow.</p>
+  <p><strong>Waste2Watt</strong> is an intelligent anaerobic digestion system that converts household organic waste (potato peels, orange peels, onion waste, banana, tomato, apple, peach, and cow dung) into methane-rich biogas. The system combines biochemical kinetics modeling, machine learning prediction, and IoT/embedded safety automation inside a sealed 20-liter digester, achieving a validated methane yield of <strong>0.15 m³/kg</strong> at a total prototype cost of <strong>205 TND</strong>.</p>
 </div>
 
 <div class="card">
   <h3>Problem &amp; Solution</h3>
   <ul>
-    <li><strong>Problem:</strong> Organic waste management and the need for local, sustainable energy sources require efficient conversion processes to maximize methane yield.</li>
-    <li><strong>Solution:</strong> A biomass energy system integrating methane extraction hardware with machine learning models to optimize gas production and process flow control.</li>
+    <li><strong>Problem:</strong> Biogas output varies heavily with organic waste composition, while closed digesters face pressure and temperature buildup risks, and traditional manual monitoring lacks predictive optimization.</li>
+    <li><strong>Solution:</strong> A dual-layer system combining (1) a machine learning model that predicts methane yield from waste composition and (2) an automated hardware safety mechanism using temperature sensing, servo-actuated gas release, and visual LED alerts.</li>
   </ul>
 </div>
 
 <div class="card">
   <h3>My Role &amp; Technical Contributions</h3>
   <ul>
-    <li>Designed the system to extract methane from organic waste for energy production.</li>
-    <li>Applied machine learning techniques to model and optimize gas production.</li>
-    <li>Developed a hardware system to control valves and process flow.</li>
-    <li>Gained experience in biomass energy, embedded systems, and ML integration.</li>
+    <li><strong>Prototype Assembly &amp; Component Sourcing:</strong> Led physical assembly of the 20 L airtight biogas digester, balloon gas collector, tubing, and escape valve.</li>
+    <li><strong>Hardware Integration:</strong> Participated in integrating the DS18B20 waterproof temperature sensor, SG-90 servo motor, and dual-LED safety indicator system.</li>
+    <li><strong>Experimental Testing:</strong> Contributed to waste mixture preparation, sensor calibration, and final system testing with the optimized organic mixture.</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h3>Biochemical Model &amp; Machine Learning Pipeline</h3>
+  <ul>
+    <li><strong>Anaerobic Digestion Kinetics:</strong> Simulated first-order organic degradation via ODEs (SciPy <code>odeint</code>): carbohydrates (0.35/day), lipids (0.25/day), and proteins (0.18/day), using methane potential coefficients \(B_0\) between 0.42 and 1.01 m³/kg.</li>
+    <li><strong>Synthetic Dataset:</strong> Generated 300 samples across varied waste ratios, microbial additives (yeast / cow dung binary flags), pH (6.5–7.5), and temperature (35–39 °C) with controlled noise (±0.008 m³/kg).</li>
+    <li><strong>ML Model:</strong> Trained a regularized <code>RandomForestRegressor</code> (50 trees, max depth 3, min_samples_leaf 4) to predict methane yield directly from waste percentages, achieving <strong>\(R^2 = 0.85\)</strong> while avoiding expensive ODE recomputation in real time.</li>
+    <li><strong>Web Interface:</strong> Built an input/prediction interface using Deepsite and Cline to display predicted methane output for user-entered waste compositions.</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h3>Hardware Architecture &amp; Safety Mechanism</h3>
+  <ul>
+    <li><strong>Digester &amp; Gas Capture:</strong> Sealed airtight 20 L container, plastic tubing, flexible balloon for visual gas production, and an escape valve.</li>
+    <li><strong>Automated Pressure/Temperature Safety:</strong> DS18B20 waterproof temperature sensor correlates internal digester temperature with pressure buildup; when threshold is exceeded, an SG-90 servo motor opens the gas valve to release excess pressure.</li>
+    <li><strong>Manual Alert System:</strong> Red/Green LED indicators signal safe operation vs. required human intervention.</li>
   </ul>
 </div>
 
 <div class="card">
   <h3>Technology Stack</h3>
   <ul>
-    <li><strong>Domain:</strong> Biomass Energy Conversion, Methane Extraction, Renewable Energy Systems.</li>
-    <li><strong>Software / Methods:</strong> Machine Learning modeling and optimization, process flow control.</li>
-    <li><strong>Hardware:</strong> Embedded control system for valve actuation and gas process management.</li>
+    <li><strong>Programming &amp; Scientific Computing:</strong> Python, NumPy, SciPy (<code>scipy.integrate.odeint</code>), Pandas, scikit-learn, Jupyter Notebook.</li>
+    <li><strong>Hardware:</strong> DS18B20 temperature sensor, SG-90 servo motor, LEDs, escape valve, 20 L digester, flexible balloon, heat-absorbing black paint.</li>
+    <li><strong>Web &amp; Version Control:</strong> Deepsite / Cline (web interface), Git / GitHub.</li>
   </ul>
 </div>
 
 <div class="card">
   <h3>Engineering Reflection</h3>
-  <p>This project demonstrated the integration of biomass energy conversion with embedded hardware control and machine learning optimization. It highlighted how process parameters and gas production can be improved through data-driven modeling.</p>
+  <p>Waste2Watt demonstrated how biochemical modeling, machine learning, and low-cost embedded hardware can be combined for decentralized clean energy. A key challenge was overfitting during early ML experiments, which we solved by constraining dataset variance and limiting tree depth. The prototype proved that a 205 TND system can safely produce measurable biogas (0.15 m³/kg), reinforcing the feasibility of scalable household-scale waste-to-energy systems.</p>
 </div>
 
 <div class="card">
-  <h3>Documentation &amp; Presentation</h3>
+  <h3>Documentation</h3>
   <ul>
-    <li><a href="Biomass_Project_Proposal.pdf" target="_blank">📄 Download Project Proposal (PDF)</a></li>
-    <li><a href="Biomass_Final_Report.pdf" target="_blank">📄 Download Final Report (PDF)</a></li>
-    <li><a href="Biomass_Presentation.pdf" target="_blank">📊 Download Presentation (PDF)</a></li>
+    <li><a href="Waste2Watt_Project_Proposal.pdf" target="_blank">📄 Download Waste2Watt Project Proposal (PDF)</a></li>
+    <li><a href="Waste2Watt_Final_Report.pdf" target="_blank">📄 Download Waste2Watt Final Report (PDF)</a></li>
   </ul>
 </div>
 </body>
